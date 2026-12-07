@@ -529,3 +529,5 @@ h1 em,h2 em,.display em{font-style:italic;color:var(--ochre-ink)}
 .trust-line{margin:20px 0 16px;font-style:italic;color:var(--muted);gap:4px 0}
 .trust-line li::before{content:none}
 .trust-line li+li::before{content:"·";background:none;width:auto;height:auto;margin:0 10px;color:var(--ochre);border-radius:0;transform:none}
+.promise-run{margin:40px 0 0;max-width:40rem;font-size:19px;line-height:1.6;color:var(--on-night)}
+.promise-run a{color:inherit}
