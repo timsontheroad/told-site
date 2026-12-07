@@ -25,7 +25,7 @@
   <div class="wrap">
     <span class="eyebrow">Free first chapter</span>
     <h1>Read the first chapter before you <em>decide.</em></h1>
-    <p class="lead">Kate, our interviewer, rings for a short hello, then one full conversation. About three weeks later, chapter one arrives, written as a real book chapter. It’s yours to keep, and there’s nothing to pay.</p>
+    <p class="lead">Talk with Kate, our interviewer, tonight, right in your browser on your phone or computer. Your first chapter is ready the same night, written as a real book chapter. It’s yours to keep, and there’s nothing to pay.</p>
     <p class="marks note"><span>No card needed</span><span>Yours to keep</span><span>Go on only if you love it</span></p>
     <p style="margin-top:2em"><a class="tlink" href="sample-chapter.html" data-track="free-see-sample">Read a real first chapter</a></p>
   </div>
@@ -37,34 +37,53 @@
       <span class="eyebrow">How it works</span>
       <h2 id="free-h">One conversation, one chapter, no <em>catch.</em></h2>
       <ul class="rows">
-        <li>A short hello call<small>So Kate’s voice is familiar before the real conversation</small></li>
-        <li>One full conversation<small>About 40 minutes, at a time that suits. Skip any question, stop whenever you like.</small></li>
-        <li>Chapter one by email<small>About three weeks later, written the way a good memoir reads</small></li>
+        <li>Your link, straight away<small>Fill in the form and your personal link to Kate appears on this page</small></li>
+        <li>One conversation, whenever suits<small>Tap the link and talk, on your phone or computer. Thirty to forty minutes is ideal. Skip any question, stop whenever you like.</small></li>
+        <li>Chapter one the same night<small>It appears at the same link a few minutes after you finish, written the way a good memoir reads</small></li>
         <li>Then you decide<small>Love it, and we carry on with the whole book, from A$790. If not, the chapter is yours to keep.</small></li>
       </ul>
       <ul class="trust-line" aria-label="Our promise"><li>Never sold or published</li><li>Never used to train anything</li><li>Every page approved before print</li></ul>
       <p class="note">One free chapter per person, across Australia. <a href="index.html#promise">Our promise</a></p>
-      <p class="note" data-until="2026-12-23">Buying it as a Christmas present? A free chapter needs the person to know Kate will ring, and takes about three weeks. A <a href="gifting.html" data-track="free-gifting">gift of the whole book</a> arrives by email in time, with the same promise: love the first chapter or your money back.</p>
+      <p class="note" data-until="2026-12-23">Buying it as a Christmas present? A free chapter needs the person to know they’ll be talking with Kate. A <a href="gifting.html" data-track="free-gifting">gift of the whole book</a> arrives by email in time, with the same promise: love the first chapter or your money back.</p>
     </div>
-    <form class="form" method="post" action="https://hook.eu1.make.com/lxtpy663ys41wud1rgaedwe5jsei7bni" data-ajax data-track="free-chapter-request">
+    <style>#kate-copy{all:unset;cursor:pointer;color:inherit;text-decoration:underline;text-underline-offset:3px;font:inherit}.form.sent > .form-later:not([hidden]){display:block;background:var(--paper);padding:24px;border-left:3px solid var(--ochre)}.form-later .done-h{font-family:var(--serif);font-size:26px;margin:0 0 .3em}</style>
+    <form class="form" id="kate-signup" method="post" action="https://hook.eu1.make.com/lxtpy663ys41wud1rgaedwe5jsei7bni" data-track="free-chapter-request" novalidate>
       <input type="hidden" name="form" value="free-chapter">
-      <input type="hidden" name="source" value="free-chapter">
+      <input type="hidden" name="source" value="free-chapter-browser">
       <div class="hp" aria-hidden="true"><label for="hp-free">Leave this empty</label><input id="hp-free" name="website" type="text" tabindex="-1" autocomplete="off"></div>
       <fieldset class="opts"><legend>Whose story is it?</legend>
-        <label class="opt"><input type="radio" name="whose" value="Mine" required><span><b>Mine</b><small>Kate rings you</small></span></label>
-        <label class="opt"><input type="radio" name="whose" value="Someone else" required><span><b>Someone else’s</b><small>Kate rings the person whose story it is</small></span></label>
+        <label class="opt"><input type="radio" name="whose" value="Mine" required><span><b>Mine</b><small>You talk with Kate</small></span></label>
+        <label class="opt"><input type="radio" name="whose" value="Someone else" required><span><b>Someone else’s</b><small>You send them their link</small></span></label>
       </fieldset>
-      <div><label for="f-for">Who is the story about?</label><input id="f-for" name="book_is_for" type="text" placeholder="e.g. me, or my wife, Joan" required></div>
+      <div><label for="f-for">First name Kate should call them</label><input id="f-for" name="book_is_for" type="text" placeholder="e.g. Joan" maxlength="40" required></div>
       <div><label for="f-name">Your name</label><input id="f-name" name="your_name" type="text" autocomplete="name" required></div>
       <div><label for="f-email">Your email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
-      <div><label for="f-phone">The phone number Kate should ring</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
-      <div><label for="f-when">When is someone usually home? <span class="opt-l">(optional)</span></label><input id="f-when" name="best_time" type="text" placeholder="e.g. weekday mornings"></div>
-      <label class="check"><input type="checkbox" name="they_know" value="yes" required><span>The person whose story it is knows Kate will ring, and is happy to talk.</span></label>
-      <div><button class="btn" type="submit">Start my free chapter</button></div>
-      <p class="note">Nothing to pay, and no card needed. We use these details only to arrange the calls and send the chapter. <a href="privacy.html">Privacy</a></p>
-      <div class="form-done" tabindex="-1" hidden><p class="done-h">Thank you. It’s with us.</p><p>We’ll email you by the next working day to book the hello call.</p><p class="note">If you don’t see our email, check your junk folder, or write to hello@toldstories.com.au.</p></div>
+      <label class="check"><input type="checkbox" name="they_know" value="yes" required><span>The person whose story it is is happy to talk with Kate, our interviewer, and for the chat to be recorded so the chapter can be written.</span></label>
+      <div><button class="btn" type="submit">Get my link to Kate</button></div>
+      <p class="note">Nothing to pay, and no card needed. We use these details only to make and send the chapter. <a href="privacy.html">Privacy</a></p>
+      <div class="form-done" tabindex="-1" hidden>
+        <p class="done-h">Your link to Kate is ready.</p>
+        <p><a class="btn" id="kate-link" href="#" data-track="free-open-kate">Talk with Kate now</a></p>
+        <p class="note">Keep this link: it’s where you talk with Kate, and where your chapter appears afterwards. <button type="button" class="tlink" id="kate-copy">Copy the link</button></p>
+        <p class="note" id="kate-else" hidden>It’s someone else’s story, so send them this link. It opens on their phone or computer.</p>
+        <p class="note">Best in Safari or Chrome. Find a quiet spot and keep the screen on while you talk.</p>
+      </div>
+      <div class="form-later" tabindex="-1" hidden><p class="done-h">Thank you. It’s with us.</p><p>We’ll email your link to Kate by the next working day.</p></div>
       <p class="form-fail" tabindex="-1" role="alert" hidden>That didn’t go through, and nothing was sent. Please try once more. If it still won’t send, email the same details to <a href="mailto:hello@toldstories.com.au">hello@toldstories.com.au</a> and we’ll reply by the next working day.</p>
     </form>
+<script>(function(){var f=document.getElementById("kate-signup");if(!f)return;var BETA="https://beta.toldstories.com.au";
+f.addEventListener("submit",function(e){e.preventDefault();if(f.reportValidity&&!f.reportValidity())return;
+var b=f.querySelector("button[type=submit]"),t=b.textContent,done=f.querySelector(".form-done"),later=f.querySelector(".form-later"),fail=f.querySelector(".form-fail");
+fail.hidden=true;var hp=f.querySelector("input[name=website]");if(hp&&hp.value){later.hidden=false;f.classList.add("sent");return}
+var p=new URLSearchParams(new FormData(f));p.set("page",location.pathname);b.disabled=true;b.textContent="Making your link…";
+function toMake(){return fetch(f.getAttribute("action"),{method:"POST",body:p})}
+function timeout(pr,ms){return Promise.race([pr,new Promise(function(_,r){setTimeout(function(){r(new Error("timeout"))},ms)})])}
+timeout(fetch(BETA+"/api/signup",{method:"POST",body:p}),15000).then(function(r){return r.json().then(function(j){if(!r.ok||!j.link)throw new Error(j.error||"no link");return j})})
+.then(function(j){p.set("kate_link",j.link);toMake().catch(function(){});var a=document.getElementById("kate-link");a.href=j.link;
+document.getElementById("kate-copy").onclick=function(){var s=this;(navigator.clipboard?navigator.clipboard.writeText(j.link):Promise.reject()).then(function(){s.textContent="Copied"},function(){s.textContent=j.link})};
+document.getElementById("kate-else").hidden=(p.get("whose")!=="Someone else");if(p.get("whose")==="Someone else")a.textContent="Open their link to Kate";f.classList.add("sent");done.hidden=false;done.focus();
+if(window.fbq)try{fbq("track","Lead")}catch(_){}})
+.catch(function(){timeout(toMake(),20000).then(function(r){if(!r.ok)throw 0;f.classList.add("sent");later.hidden=false;later.focus()}).catch(function(){b.disabled=false;b.textContent=t;fail.hidden=false;fail.focus()})})});})();</script>
   </div>
 </section>
 </main>
