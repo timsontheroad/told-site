@@ -71,15 +71,15 @@
       <div class="form-later" tabindex="-1" hidden><p class="done-h">Thank you. It’s with us.</p><p>We’ll email your link to Kate by the next working day.</p></div>
       <p class="form-fail" tabindex="-1" role="alert" hidden>That didn’t go through, and nothing was sent. Please try once more. If it still won’t send, email the same details to <a href="mailto:hello@toldstories.com.au">hello@toldstories.com.au</a> and we’ll reply by the next working day.</p>
     </form>
-<script>(function(){var f=document.getElementById("kate-signup");if(!f)return;var BETA="https://beta.toldstories.com.au";
+<script>(function(){var f=document.getElementById("kate-signup");if(!f)return;f.addEventListener("change",function(e){if(e.target.name==="whose"){f.querySelector("button[type=submit]").textContent=e.target.value==="Someone else"?"Get their link to Kate":"Talk with Kate now"}});var BETA="https://beta.toldstories.com.au";
 f.addEventListener("submit",function(e){e.preventDefault();if(f.reportValidity&&!f.reportValidity())return;
 var b=f.querySelector("button[type=submit]"),t=b.textContent,done=f.querySelector(".form-done"),later=f.querySelector(".form-later"),fail=f.querySelector(".form-fail");
 fail.hidden=true;var hp=f.querySelector("input[name=website]");if(hp&&hp.value){later.hidden=false;f.classList.add("sent");return}
 var p=new URLSearchParams(new FormData(f));p.set("page",location.pathname);b.disabled=true;b.textContent="Making your link…";
-function toMake(){return fetch(f.getAttribute("action"),{method:"POST",body:p})}
+function toMake(){return fetch(f.getAttribute("action"),{method:"POST",body:p,keepalive:true})}
 function timeout(pr,ms){return Promise.race([pr,new Promise(function(_,r){setTimeout(function(){r(new Error("timeout"))},ms)})])}
 timeout(fetch(BETA+"/api/signup",{method:"POST",body:p}),15000).then(function(r){return r.json().then(function(j){if(!r.ok||!j.link)throw new Error(j.error||"no link");return j})})
-.then(function(j){p.set("kate_link",j.link);toMake().catch(function(){});var a=document.getElementById("kate-link");a.href=j.link;
+.then(function(j){p.set("kate_link",j.link);toMake().catch(function(){});if(p.get("whose")!=="Someone else"){b.textContent="Opening Kate…";if(window.fbq)try{fbq("track","Lead")}catch(_){}setTimeout(function(){location.href=j.link+"&go=1"},250);return}var a=document.getElementById("kate-link");a.href=j.link;
 document.getElementById("kate-copy").onclick=function(){var s=this;(navigator.clipboard?navigator.clipboard.writeText(j.link):Promise.reject()).then(function(){s.textContent="Copied"},function(){s.textContent=j.link})};
 document.getElementById("kate-else").hidden=(p.get("whose")!=="Someone else");if(p.get("whose")==="Someone else")a.textContent="Open their link to Kate";f.classList.add("sent");done.hidden=false;done.focus();
 if(window.fbq)try{fbq("track","Lead")}catch(_){}})
