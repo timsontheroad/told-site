@@ -1,0 +1,22 @@
+# Cloudflare static assets headers for toldstories.com.au (copied into dist/ by build_site.py).
+# Released to search 2 Dec 2026 on Tim's yes. Was: X-Robots-Tag kept the whole site out of search until Tim's release yes (GO-LIVE-PACKS §4 step 5):
+# at release, delete the X-Robots-Tag line here AND remove the meta noindex in site-v4/_build/build.py.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=31536000
+
+/invitation.html
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store
+
+/assets/*
+  Cache-Control: public, max-age=604800
+
+/images/*
+  Cache-Control: public, max-age=604800
+
+/audio/*
+  Cache-Control: public, max-age=604800

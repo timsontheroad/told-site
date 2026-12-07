@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /invitation.html
+
+Sitemap: https://toldstories.com.au/sitemap.xml
