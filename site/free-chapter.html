@@ -6,9 +6,15 @@
 <title>Your first chapter, free · Told</title>
 <meta name="description" content="Talk with Kate, our interviewer, tonight in your browser. Your first chapter is ready soon after you finish. No card needed, and it’s yours to keep.">
 <meta name="robots" content="index,follow"><link rel="canonical" href="https://toldstories.com.au/free-chapter.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Told"><meta property="og:locale" content="en_AU">
+<meta property="og:title" content="Your first chapter, free · Told">
+<meta property="og:description" content="Talk with Kate, our interviewer, tonight in your browser. Your first chapter is ready soon after you finish. No card needed, and it’s yours to keep.">
+<meta property="og:url" content="https://toldstories.com.au/free-chapter.html">
+<meta property="og:image" content="https://toldstories.com.au/images/share-1200.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Two hands holding an old photograph">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#16110E">
 <link rel="preload" href="assets/fonts/ebgaramond-regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/told2.css?v6d">
+<link rel="stylesheet" href="assets/told2.css?v6e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2355261F'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-style='italic' font-size='42' text-anchor='middle' fill='%23D3AC6B'%3ET%3C/text%3E%3C/svg%3E">
 <script src="assets/told-track.js" defer></script>
 </head>
@@ -62,11 +68,11 @@
       <div><button class="btn" type="submit">Get my link to Kate</button></div>
       <p class="note">Nothing to pay, and no card needed. We use these details only to make and send the chapter. <a href="privacy.html">Privacy</a></p>
       <div class="form-done" tabindex="-1" hidden>
-        <p class="done-h">Your link to Kate is ready.</p>
-        <p><a class="btn" id="kate-link" href="#" data-track="free-open-kate">Talk with Kate now</a></p>
-        <p class="note">Keep this link: it’s where you talk with Kate, and where your chapter appears afterwards. <button type="button" class="tlink" id="kate-copy">Copy the link</button></p>
-        <p class="note" id="kate-else" hidden>It’s someone else’s story, so send them this link. It opens on their phone or computer.</p>
-        <p class="note">Best in Safari or Chrome. Find a quiet spot and keep the screen on while you talk.</p>
+        <p class="done-h" id="kate-ready">The link to Kate is ready.</p>
+        <p id="kate-send">Send it by text or email. It opens on a phone, tablet or computer, and the chapter appears at the same link afterwards.</p>
+        <p><button type="button" class="btn" id="kate-share" data-track="free-send-link">Send the link</button></p>
+        <p class="note"><button type="button" id="kate-copy">Copy the link</button> &nbsp;·&nbsp; <a id="kate-link" href="#" data-track="free-open-kate">Open it here</a></p>
+        <p class="note" style="margin-top:.7em">Best in Safari or Chrome, in a quiet spot, with the screen kept on.</p>
       </div>
       <div class="form-later" tabindex="-1" hidden><p class="done-h">Thank you. It’s with us.</p><p>We’ll email your link to Kate by the next working day.</p></div>
       <p class="form-fail" tabindex="-1" role="alert" hidden>That didn’t go through, and nothing was sent. Please try once more. If it still won’t send, email the same details to <a href="mailto:hello@toldstories.com.au">hello@toldstories.com.au</a> and we’ll reply by the next working day.</p>
@@ -80,8 +86,12 @@ function toMake(){return fetch(f.getAttribute("action"),{method:"POST",body:p,ke
 function timeout(pr,ms){return Promise.race([pr,new Promise(function(_,r){setTimeout(function(){r(new Error("timeout"))},ms)})])}
 timeout(fetch(BETA+"/api/signup",{method:"POST",body:p}),15000).then(function(r){return r.json().then(function(j){if(r.ok&&j.existing&&j.emailed)return j;if(!r.ok||!j.link)throw new Error(j.error||"no link");return j})})
 .then(function(j){if(!j.link){f.classList.add("sent");later.querySelector(".done-h").textContent="You already have a link to Kate.";later.querySelector("p:not(.done-h)").textContent="We’ve just emailed it to you again. Your chapter appears at the same link.";later.hidden=false;later.focus();return}p.set("kate_link",j.link);toMake().catch(function(){});if(p.get("whose")!=="Someone else"){b.textContent="Opening Kate…";if(window.fbq)try{fbq("track","Lead")}catch(_){}setTimeout(function(){location.href=j.link+"&go=1"},250);return}var a=document.getElementById("kate-link");a.href=j.link;
-document.getElementById("kate-copy").onclick=function(){var s=this;(navigator.clipboard?navigator.clipboard.writeText(j.link):Promise.reject()).then(function(){s.textContent="Copied"},function(){s.textContent=j.link})};
-document.getElementById("kate-else").hidden=(p.get("whose")!=="Someone else");if(p.get("whose")==="Someone else")a.textContent="Open their link to Kate";f.classList.add("sent");done.hidden=false;done.focus();
+var n=String(j.name||p.get("book_is_for")||"").trim(),sh=document.getElementById("kate-share"),cp=document.getElementById("kate-copy");
+if(n){document.getElementById("kate-ready").textContent=n+"’s link to Kate is ready.";document.getElementById("kate-send").textContent="Send it to "+n+" by text or email. It opens on a phone, tablet or computer, and the chapter appears at the same link afterwards.";sh.textContent="Send the link to "+n}
+function copy(el,ok){(navigator.clipboard?navigator.clipboard.writeText(j.link):Promise.reject()).then(function(){el.textContent=ok},function(){el.textContent=j.link})}
+cp.onclick=function(){copy(cp,"Copied")};
+sh.onclick=function(){if(navigator.share){navigator.share({text:"Here’s your link to talk with Kate, the interviewer at Told. Tap it whenever suits and she’ll say hello. Your chapter appears at the same link afterwards.",url:j.link}).catch(function(){})}else{copy(sh,"Copied. Paste it into a message"+(n?" to "+n:""))}};
+f.classList.add("sent");done.hidden=false;done.focus();
 if(window.fbq)try{fbq("track","Lead")}catch(_){}})
 .catch(function(){timeout(toMake(),20000).then(function(r){if(!r.ok)throw 0;f.classList.add("sent");later.hidden=false;later.focus()}).catch(function(){b.disabled=false;b.textContent=t;fail.hidden=false;fail.focus()})})});})();</script>
   </div>
