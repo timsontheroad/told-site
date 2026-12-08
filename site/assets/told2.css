@@ -531,3 +531,12 @@ h1 em,h2 em,.display em{font-style:italic;color:var(--ochre-ink)}
 .trust-line li+li::before{content:"·";background:none;width:auto;height:auto;margin:0 10px;color:var(--ochre);border-radius:0;transform:none}
 .promise-run{margin:40px 0 0;max-width:40rem;font-size:19px;line-height:1.6;color:var(--on-night)}
 .promise-run a{color:inherit}
+
+/* 8 Dec review fixes */
+.hero .eyebrow{color:var(--foil)}
+.hero .btn{background:var(--on-night);color:var(--night);border-color:var(--on-night)}
+.hero .btn:hover{background:var(--foil);border-color:var(--foil);color:var(--night)}
+.hero .btns + .tlink{margin-top:1.4em}
+@media(max-width:959px){.hero-media{height:min(48vh,440px);min-height:300px}}
+.band-img.tone-night .quote em{color:var(--foil)}
+.hero .display em,.hero h1 em{color:var(--foil)}
