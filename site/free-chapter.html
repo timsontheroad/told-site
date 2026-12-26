@@ -87,7 +87,7 @@ fail.hidden=true;var hp=f.querySelector("input[name=website]");if(hp&&hp.value){
 var p=new URLSearchParams(new FormData(f));if(!p.get("your_name"))p.set("your_name",p.get("book_is_for")||"");p.set("page",location.pathname);b.disabled=true;b.textContent="Making your link…";
 function toMake(){return fetch(f.getAttribute("action"),{method:"POST",body:p,keepalive:true})}
 function timeout(pr,ms){return Promise.race([pr,new Promise(function(_,r){setTimeout(function(){r(new Error("timeout"))},ms)})])}
-timeout(fetch(BETA+"/api/signup",{method:"POST",body:p}),15000).then(function(r){return r.json().then(function(j){if(r.ok&&j.existing&&j.emailed)return j;if(!r.ok||!j.link)throw new Error(j.error||"no link");return j})})
+timeout(fetch(BETA+"/api/signup",{method:"POST",body:p}),15000).then(function(r){return r.json().then(function(j){if(r.ok&&j.existing&&j.emailed)return j;if(r.status===429){var le=new Error(j.error||"");le.limit=true;throw le}if(!r.ok||!j.link)throw new Error(j.error||"no link");return j})})
 .then(function(j){if(!j.link){f.classList.add("sent");later.querySelector(".done-h").textContent="You already have a link to Kate.";later.querySelector("p:not(.done-h)").textContent="We’ve just emailed it to you again. Your chapter appears at the same link.";later.hidden=false;later.focus();return}p.set("kate_link",j.link);toMake().catch(function(){});if(p.get("whose")!=="Someone else"){b.textContent="Opening Kate…";if(window.fbq)try{fbq("track","Lead")}catch(_){}setTimeout(function(){location.href=j.link+"&go=1"},250);return}var a=document.getElementById("kate-link");a.href=j.link;
 var n=String(j.name||p.get("book_is_for")||"").trim(),sh=document.getElementById("kate-share"),cp=document.getElementById("kate-copy");
 if(n){document.getElementById("kate-ready").textContent=n+"’s link to Kate is ready.";document.getElementById("kate-send").textContent="Send it to "+n+" by text or email. It opens on a phone, tablet or computer, and the chapter appears at the same link afterwards.";sh.textContent="Send the link to "+n}
@@ -96,7 +96,7 @@ cp.onclick=function(){copy(cp,"Copied")};
 sh.onclick=function(){if(navigator.share){navigator.share({text:(n?"Hi "+n+", it’s ":"Hi, it’s ")+(p.get("your_name")||"").trim().split(" ")[0]+". I’d love to have your stories written down. Tap this link when you have a quiet half hour, and Kate will ask you about your life. There’s nothing to prepare.",url:j.link}).catch(function(){})}else{copy(sh,"Copied. Paste it into a message"+(n?" to "+n:""))}};
 f.classList.add("sent");done.hidden=false;done.focus();
 if(window.fbq)try{fbq("track","Lead")}catch(_){}})
-.catch(function(){timeout(toMake(),20000).then(function(r){if(!r.ok)throw 0;f.classList.add("sent");later.hidden=false;later.focus()}).catch(function(){b.disabled=false;b.textContent=t;fail.hidden=false;fail.focus()})})});})();</script>
+.catch(function(e){if(e&&e.limit){b.disabled=false;b.textContent=t;fail.textContent=e.message||"We’ve had a lot of sign-ups just now. Please try again in an hour.";fail.hidden=false;fail.focus();return}timeout(toMake(),20000).then(function(r){if(!r.ok)throw 0;f.classList.add("sent");later.hidden=false;later.focus()}).catch(function(){b.disabled=false;b.textContent=t;fail.hidden=false;fail.focus()})})});})();</script>
   </div>
 </section>
 </main>
