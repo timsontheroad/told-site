@@ -14,9 +14,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#16110E">
 <link rel="preload" href="assets/fonts/ebgaramond-regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/told2.css?v6e">
+<link rel="stylesheet" href="assets/told2.css?v6f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2355261F'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-style='italic' font-size='42' text-anchor='middle' fill='%23D3AC6B'%3ET%3C/text%3E%3C/svg%3E">
-<script src="assets/told-track.js" defer></script>
+<script src="assets/told-track.js?v2" defer></script>
 </head>
 <body data-page="index">
 <a class="skip" href="#main">Skip to content</a>
@@ -31,20 +31,55 @@
   <div class="hero-in">
     <div class="hero-media"><picture><source srcset="images/hands-1400.webp" type="image/webp"><img src="images/hands-1400.jpg" alt="Weathered hands holding an old photograph of a figure standing in a field" fetchpriority="high"></picture></div>
     <div class="hero-copy">
-      <span class="eyebrow">Life stories, written from conversations</span>
-      <h1 class="display">Some stories are only ever <em>told.</em></h1>
-      <p class="lead">Tap a link and talk with Kate, our interviewer. We write it the way a good memoir reads, and bind it in cloth for the family to keep.</p>
-      <div class="btns"><a class="btn" href="free-chapter.html" data-track="hero-free">Start with a free chapter</a></div>
+      <span class="eyebrow">Some stories are only ever told</span>
+      <h1 class="display">Tell Kate your story. <br>We make it a <em>book.</em></h1>
+      <p class="lead">Kate is our interviewer. Talk with her on your phone, and we turn it into a hardcover book of your life for the family to keep.</p>
+      <div class="listen" data-listen data-len="37" data-next="Your turn. Talk with Kate, free">
+        <button class="listen-play" type="button" aria-label="Hear Kate, our interviewer, 37 seconds" data-track="hero-hear-kate"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button>
+        <div class="listen-body"><p class="listen-line">Tap to hear Kate</p><div class="listen-track" aria-hidden="true"><span class="listen-bar"><span class="listen-fill"></span></span><span class="listen-time">0:00 / 0:37</span></div></div>
+        <audio preload="none" src="audio/kate-hello.mp3?v1"></audio>
+      </div>
+      <div class="btns"><a class="btn" href="free-chapter.html" data-track="hero-free">Talk with Kate, free</a></div>
+      <p class="note hero-note">Your first chapter is free, and there’s no card to give. The whole book is from <a href="pricing.html">A$790</a>.</p>
+      <p class="note hero-note">For someone else? <a href="free-chapter.html?for=else" data-track="hero-someone-else">Send them a free chapter</a> or <a href="gifting.html" data-track="hero-gift">give the whole book</a>.</p>
       <a class="tlink" href="#chapter" data-track="hero-read">Read a real first chapter ↓</a>
     </div>
   </div>
 </section>
 
-<section class="sec tone-paper center" style="padding-bottom:40px">
-  <div class="wrap"><p class="quote">Most people never write their life down. Not because there’s nothing to tell. Because nobody ever asked them the <em>right questions.</em></p></div>
+<section class="sec tight3 tone-paper" aria-label="How it works">
+  <div class="wrap">
+    <ol class="steps">
+      <li><h3>Talk with Kate</h3><p>About 30 to 40 minutes, on your phone or computer. She asks the questions. You just answer.</p></li>
+      <li><h3>Read your first chapter, free</h3><p>We write it from what you told her. It’s usually ready the same day, and it’s yours to keep.</p></li>
+      <li><h3>Go on, and get the book</h3><p>If you love it, keep talking, about once a week. We write, print and deliver a cloth hardcover, from A$790.</p></li>
+    </ol>
+  </div>
 </section>
 
-<section class="sec tone-paper" id="chapter" style="padding-top:56px;padding-bottom:calc(var(--sec)*1.2)">
+<section class="sec tone-deep" aria-labelledby="kate-h">
+  <div class="wrap split">
+    <div class="split-media"><picture><source srcset="images/table-1400.webp" type="image/webp"><img src="images/table-1400.jpg" alt="A cup of tea, a phone and a pile of old photographs on a kitchen table" loading="lazy"></picture></div>
+    <div>
+      <span class="eyebrow">Kate, our interviewer</span>
+      <h2 id="kate-h">You say “we moved”. I ask what you <em>carried.</em></h2>
+      <p class="qs-h">Tap one, and hear me ask it.</p>
+      <ul class="rows qs" aria-label="The kind of questions Kate asks">
+        <li class="q" data-listen><button class="listen-play" type="button" aria-label="Hear Kate ask: What did your father say the day you left home?" data-track="kate-q2"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg><span class="q-t">What did your father say the day you left home?</span></button><audio preload="none" src="audio/kate-q2.mp3?v1"></audio></li>
+        <li class="q" data-listen><button class="listen-play" type="button" aria-label="Hear Kate ask: You said your mother sang over the washing. What did she sing?" data-track="kate-q1"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg><span class="q-t">You said your mother sang over the washing. What did she sing?</span></button><audio preload="none" src="audio/kate-q1.mp3?v1"></audio></li>
+        <li class="q" data-listen><button class="listen-play" type="button" aria-label="Hear Kate ask: Last time you mentioned the year the farm was sold. What happened?" data-track="kate-q3"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg><span class="q-t">Last time you mentioned the year the farm was sold. What happened?</span></button><audio preload="none" src="audio/kate-q3.mp3?v1"></audio></li>
+      </ul>
+      <p class="lead">I’m Kate. I won’t ask you to sum up your life. Nobody can, and it makes poor reading. I start somewhere easy, like the house you grew up in and who was in it.</p>
+      <p class="lead" style="margin-top:.9em">Mention in passing that the piano was sold one winter, and I’ll come back for it. Who played it last? If it was your mother, the night before the men came, that is where your chapter begins. The year is written down somewhere. That night is not.</p>
+      <p class="lead" style="margin-top:.9em">That’s my job. I follow a story until I have something worth putting on the page. Thirty or forty minutes of that makes a chapter, and the chapters make the book. So don’t prepare. Skip whatever you like. If the story you want kept isn’t your own, introduce us.</p>
+      <p style="margin:0;font-style:italic;font-size:21px;line-height:1.4">I’ve nowhere else to be.</p>
+      <p style="margin:.15em 0 0;font-style:italic;font-size:clamp(32px,3.2vw,40px);line-height:1.2;color:var(--ochre-ink)">Kate</p>
+      <a class="tlink" href="free-chapter.html" data-track="kate-free-chapter" style="display:inline-block;margin-top:1.5em">Talk with me, free</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec tone-paper" id="chapter" style="padding-bottom:calc(var(--sec)*1.2)">
   <div class="wrap">
     <div class="center" style="max-width:36rem;margin:0 auto 48px">
       <span class="eyebrow">A real first chapter</span>
@@ -83,28 +118,7 @@
   </div>
 </section>
 
-<section class="sec tone-deep" aria-labelledby="kate-h">
-  <div class="wrap split">
-    <div class="split-media"><picture><source srcset="images/table-1400.webp" type="image/webp"><img src="images/table-1400.jpg" alt="A cup of tea, a phone and a pile of old photographs on a kitchen table" loading="lazy"></picture></div>
-    <div>
-      <span class="eyebrow">Kate, our interviewer</span>
-      <h2 id="kate-h">You say “we moved”. I ask what you <em>carried.</em></h2>
-      <p class="lead">I’m Kate. I won’t ask you to sum up your life. Nobody can, and it makes poor reading. I start somewhere easy, like the house you grew up in and who was in it.</p>
-      <p class="lead" style="margin-top:.9em">Mention in passing that the piano was sold one winter, and I’ll come back for it. Who played it last? If it was your mother, the night before the men came, that is where your chapter begins. The year is written down somewhere. That night is not.</p>
-      <p class="lead" style="margin-top:.9em">That’s my job. I follow a story until I have something worth putting on the page. Thirty or forty minutes of that makes a chapter, and the chapters make the book. So don’t prepare. Skip whatever you like. If the story you want kept isn’t your own, introduce us.</p>
-      <ul class="rows qs" aria-label="The kind of questions Kate asks">
-        <li>You said your mother sang over the washing. What did she sing?</li>
-        <li>What did your father say the day you left home?</li>
-        <li>Last time you mentioned the year the farm was sold. What happened?</li>
-      </ul>
-      <p style="margin:0;font-style:italic;font-size:21px;line-height:1.4">I’ve nowhere else to be.</p>
-      <p style="margin:.15em 0 0;font-style:italic;font-size:clamp(32px,3.2vw,40px);line-height:1.2;color:var(--ochre-ink)">Kate</p>
-      <a class="tlink" href="free-chapter.html" data-track="kate-free-chapter" style="display:inline-block;margin-top:1.5em">Let me ask you something</a>
-    </div>
-  </div>
-</section>
-
-<section class="sec tone-night" id="promise" aria-labelledby="promise-h">
+<section class="sec tone-deep" id="promise" aria-labelledby="promise-h">
   <div class="wrap">
     <div style="max-width:40rem">
       <span class="eyebrow">Our promise</span>
@@ -150,6 +164,6 @@
   </div>
   <div class="ftr-legal"><span>© 2026 Told, a trading name of PA Online Pty Ltd · ABN 38 675 414 856 · Gold Coast, Queensland</span><span>Australian-owned. Prices in Australian dollars, GST included.</span></div>
 </div></footer>
-<script>(function(){document.querySelectorAll("[data-listen]").forEach(function(w){var a=w.querySelector("audio"),b=w.querySelector(".listen-play"),f=w.querySelector(".listen-fill"),t=w.querySelector(".listen-time"),base=b.getAttribute("aria-label");if(!a||!b)return;function mm(s){s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}function upd(){var d=a.duration||Number(w.dataset.len)||0;if(f)f.style.width=(d?Math.min(100,a.currentTime/d*100):0)+"%";if(t)t.textContent=mm(a.currentTime)+" / "+mm(d)}function st(p){w.classList.toggle("playing",p);b.setAttribute("aria-label",p?"Pause":base)}b.addEventListener("click",function(){if(a.paused){document.querySelectorAll("[data-listen] audio").forEach(function(o){if(o!==a)o.pause()});a.play()}else a.pause()});a.addEventListener("play",function(){st(true)});a.addEventListener("pause",function(){st(false)});a.addEventListener("ended",function(){st(false);a.currentTime=0;upd()});a.addEventListener("timeupdate",upd);a.addEventListener("loadedmetadata",upd)})})();</script>
+<script src="assets/listen.js?v1" defer></script>
 </body>
 </html>

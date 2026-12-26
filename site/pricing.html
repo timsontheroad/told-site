@@ -14,9 +14,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#16110E">
 <link rel="preload" href="assets/fonts/ebgaramond-regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/told2.css?v6e">
+<link rel="stylesheet" href="assets/told2.css?v6f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2355261F'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-style='italic' font-size='42' text-anchor='middle' fill='%23D3AC6B'%3ET%3C/text%3E%3C/svg%3E">
-<script src="assets/told-track.js" defer></script>
+<script src="assets/told-track.js?v2" defer></script>
 </head>
 <body data-page="pricing">
 <a class="skip" href="#main">Skip to content</a>
@@ -49,7 +49,7 @@
           <li>About 80 pages</li>
           <li>Up to 15 photographs</li>
           <li>1 cloth hardcover with dust jacket, 2 paperbacks to give away, and a digital copy for family overseas</li>
-          <li>Corrections to each chapter, once</li>
+          <li>One round of corrections to each chapter</li>
         </ul>
         <a class="btn ghost" href="start.html?book=keepsake#order" data-track="tier-keepsake">Choose Keepsake</a>
       </div>
@@ -63,7 +63,7 @@
           <li>About 150 pages</li>
           <li>Up to 40 photographs</li>
           <li>3 cloth hardcovers with dust jackets, 2 paperbacks to give away, and a digital copy for family overseas</li>
-          <li>Corrections to each chapter, twice</li>
+          <li>Two rounds of corrections to each chapter</li>
         </ul>
         <a class="btn" href="start.html?book=life-story#order" data-track="tier-life-story">Choose Life Story</a>
       </div>
@@ -77,7 +77,7 @@
           <li>About 240 pages</li>
           <li>Up to 80 photographs</li>
           <li>8 cloth hardcovers with dust jackets, and a digital copy for family overseas</li>
-          <li>Corrections to each chapter, three times</li>
+          <li>Three rounds of corrections to each chapter</li>
         </ul>
         <a class="btn ghost" href="start.html?book=family-edition#order" data-track="tier-family-edition">Choose Family Edition</a>
       </div>
@@ -124,7 +124,7 @@
     <span class="eyebrow">Questions about price</span>
     <h2 id="pq-h">Before you <em>order.</em></h2>
     <details class="qa"><summary>Is there anything else to pay?</summary><div><p>No. The price covers every conversation with Kate, the writing, the photographs, the printing, delivery across Australia, and the recordings if you want them. The only extra is more copies: A$79 for a hardcover and A$29 for a paperback, delivery across Australia included.</p></div></details>
-    <details class="qa"><summary>Can we try it before we pay?</summary><div><p>Yes. Talk with Kate tonight, right in your browser, and chapter one is ready soon after you finish. There’s nothing to pay and no card needed, and the chapter is yours to keep. If you love it, you go on to the whole book from A$790. <a href="free-chapter.html">How the free chapter works</a></p></div></details>
+    <details class="qa"><summary>Can we try it before we pay?</summary><div><p>Yes. Talk with Kate tonight, right in your browser, and chapter one is ready soon after you finish. There’s nothing to pay and no card needed, and the chapter is yours to keep. If you love it, choose a package and pay then, from A$790. The free chapter becomes chapter one, and Kate picks up where you left off. <a href="free-chapter.html">How the free chapter works</a></p></div></details>
     <details class="qa"><summary>How do we pay?</summary><div><p>By card, on a secure Stripe payment page straight after the order form. Your receipt and a tax invoice from PA Online Pty Ltd come by email straight away. We never ask for card details by phone, text or email.</p></div></details>
     <details class="qa"><summary>Is it a subscription?</summary><div><p>No. You pay once for one book. Nothing renews.</p></div></details>
     <details class="qa"><summary>Can we change packages partway?</summary><div><p>Yes. If there turns out to be more to tell, you can move up to a larger package any time before the last conversation, and pay only the difference in price.</p></div></details>
@@ -160,5 +160,6 @@
   <div class="ftr-legal"><span>© 2026 Told, a trading name of PA Online Pty Ltd · ABN 38 675 414 856 · Gold Coast, Queensland</span><span>Australian-owned. Prices in Australian dollars, GST included.</span></div>
 </div></footer>
 
+<script>if(new URLSearchParams(location.search).get("gift"))document.querySelectorAll('a[href^="start.html"]').forEach(function(a){var h=a.getAttribute("href").split("#"),p=h[0];a.setAttribute("href",p+(p.indexOf("?")<0?"?":"&")+"gift=1"+(h[1]?"#"+h[1]:""))})</script>
 </body>
 </html>

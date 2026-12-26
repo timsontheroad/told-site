@@ -35,7 +35,7 @@
   // Runs in the capture phase, so the fields are in place before the page's own form script reads the form.
   document.addEventListener("submit", function (e) {
     var f = e.target;
-    if (!f || !f.matches || !f.matches("form[data-ajax]")) return;
+    if (!f || !f.matches || !f.matches("form[data-ajax],#kate-signup")) return;
     KEYS.forEach(function (k) { setField(f, k, src[k]); });
     var fbc = cookie("_fbc") || (src.fbclid ? "fb.1." + src.t + "." + src.fbclid : "");
     setField(f, "fbc", fbc);

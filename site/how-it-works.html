@@ -14,9 +14,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#16110E">
 <link rel="preload" href="assets/fonts/ebgaramond-regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/told2.css?v6e">
+<link rel="stylesheet" href="assets/told2.css?v6f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2355261F'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-style='italic' font-size='42' text-anchor='middle' fill='%23D3AC6B'%3ET%3C/text%3E%3C/svg%3E">
-<script src="assets/told-track.js" defer></script>
+<script src="assets/told-track.js?v2" defer></script>
 </head>
 <body data-page="how-it-works">
 <a class="skip" href="#main">Skip to content</a>
@@ -33,6 +33,11 @@
       <span class="eyebrow">How it works</span>
       <h1>One conversation at a time. A book at the end of <em>it.</em></h1>
       <p class="lead">Tap your personal link and talk with Kate, our interviewer, right in the browser on your phone, tablet or computer, for about 30 to 40 minutes, whenever suits. You read and approve each chapter as it arrives. A few months later, the book is in your hands.</p>
+      <div class="listen" data-listen data-len="37">
+        <button class="listen-play" type="button" aria-label="Hear Kate, our interviewer, 37 seconds" data-track="how-hear-kate"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button>
+        <div class="listen-body"><p class="listen-line">Tap to hear Kate, the voice you’ll talk with.</p><div class="listen-track" aria-hidden="true"><span class="listen-bar"><span class="listen-fill"></span></span><span class="listen-time">0:00 / 0:37</span></div></div>
+        <audio preload="none" src="audio/kate-hello.mp3?v1"></audio>
+      </div>
     </div>
     <div class="page-hero-media"><picture><source srcset="images/table-1400.webp" type="image/webp"><img src="images/table-1400.jpg" alt="A cup of tea, a phone and a pile of old photographs on a kitchen table" fetchpriority="high"></picture></div>
   </div>
@@ -46,7 +51,7 @@
       <li><h3>Tell us about the book</h3><p>Whose story it is, what name to use, who’s in the family and anything to steer clear of. Tell us the best email for their link. If the book is for someone else, let them know in your own words that Kate’s link is coming.</p></li>
       <li><h3>Tap the link and say hello</h3><p>Kate introduces herself and asks permission to record. There’s nothing to install, and it’s the same link every time. A family member is welcome to sit beside you and help open it.</p></li>
       <li><h3>About one conversation a week</h3><p>About 30 to 40 minutes, whenever suits: the house you grew up in, school, work, the people who mattered. Shorter on a tired day. Each conversation picks up where the last one left off.</p></li>
-      <li><h3>Chapter one is ready</h3><p>Soon after your first conversation, usually the same day, at the same link. Written the way a good memoir reads, in your own words.</p></li>
+      <li><h3>Chapter one is ready</h3><p>Soon after your first conversation, usually the same day, at the same link. Written the way a good memoir reads, from what you told her.</p></li>
       <li><h3>Read, correct, add photographs</h3><p>Chapters keep arriving as the conversations go on. Fix a name or a date, send the photographs you’d like in, and approve. Then you see the whole book as a final proof.</p></li>
       <li><h3>The book arrives</h3><p>Once you approve the proof, we give you a delivery date and print it. Copies are delivered free across Australia, with a digital copy for family overseas.</p></li>
     </ol>
@@ -81,7 +86,7 @@
         <li>Without a yes, the conversation doesn’t go ahead<small>She says goodbye kindly, and we let you know.</small></li>
         <li>Skip any question, stop any time<small>Just say “stop”, or close the page. Nothing goes in the book that you want left out.</small></li>
         <li>She never asks for money, bank details or passwords<small>Not once, in any conversation.</small></li>
-        <li>The link only comes from us<small>We email the link, and it only ever comes from hello@toldstories.com.au, or from the family member who organised the book. It’s the same link every time.</small></li>
+        <li>The link only comes from us<small>You get it on our free chapter page when you ask for one, by email from hello@toldstories.com.au, or from the family member who organised the book. It’s the same link every time.</small></li>
       </ul>
     </div>
   </div>
@@ -124,6 +129,6 @@
   </div>
   <div class="ftr-legal"><span>© 2026 Told, a trading name of PA Online Pty Ltd · ABN 38 675 414 856 · Gold Coast, Queensland</span><span>Australian-owned. Prices in Australian dollars, GST included.</span></div>
 </div></footer>
-<script>(function(){document.querySelectorAll("[data-listen]").forEach(function(w){var a=w.querySelector("audio"),b=w.querySelector(".listen-play"),f=w.querySelector(".listen-fill"),t=w.querySelector(".listen-time"),base=b.getAttribute("aria-label");if(!a||!b)return;function mm(s){s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}function upd(){var d=a.duration||Number(w.dataset.len)||0;if(f)f.style.width=(d?Math.min(100,a.currentTime/d*100):0)+"%";if(t)t.textContent=mm(a.currentTime)+" / "+mm(d)}function st(p){w.classList.toggle("playing",p);b.setAttribute("aria-label",p?"Pause":base)}b.addEventListener("click",function(){if(a.paused){document.querySelectorAll("[data-listen] audio").forEach(function(o){if(o!==a)o.pause()});a.play()}else a.pause()});a.addEventListener("play",function(){st(true)});a.addEventListener("pause",function(){st(false)});a.addEventListener("ended",function(){st(false);a.currentTime=0;upd()});a.addEventListener("timeupdate",upd);a.addEventListener("loadedmetadata",upd)})})();</script>
+<script src="assets/listen.js?v1" defer></script>
 </body>
 </html>

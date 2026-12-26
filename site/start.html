@@ -14,9 +14,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#16110E">
 <link rel="preload" href="assets/fonts/ebgaramond-regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/told2.css?v6e">
+<link rel="stylesheet" href="assets/told2.css?v6f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2355261F'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-style='italic' font-size='42' text-anchor='middle' fill='%23D3AC6B'%3ET%3C/text%3E%3C/svg%3E">
-<script src="assets/told-track.js" defer></script>
+<script src="assets/told-track.js?v2" defer></script>
 </head>
 <body data-page="start">
 <a class="skip" href="#main">Skip to content</a>
@@ -63,15 +63,20 @@
       <div><label for="o-for">Who is the book for?</label><input id="o-for" name="book_is_for" type="text" placeholder="e.g. me, or my mother, Margaret" required></div>
       <div><label for="o-name">Your name</label><input id="o-name" name="your_name" type="text" autocomplete="name" required></div>
       <div><label for="o-email">Your email</label><input id="o-email" name="email" type="email" autocomplete="email" required></div>
-      <label class="check"><input type="checkbox" name="gift" id="gift" value="yes"><span>This is a gift. Please email me a gift card. (Would you like a printed card posted instead? Say so in the last box below.)</span></label>
+      <label class="check"><input type="checkbox" name="gift" id="gift" value="yes"><span>This is a gift. Please email me a gift card.</span></label>
+      <div id="gift-more" hidden>
+        <div><label for="g-msg">Your message for the card</label><input id="g-msg" type="text" maxlength="200" placeholder="e.g. For Nan, with love from all of us"></div>
+        <label class="check" style="margin-top:14px"><input type="checkbox" id="g-post"><span>Post me a printed card instead</span></label>
+        <p class="note">We won’t contact the person you’re giving it to until you tell us they’re ready.</p>
+      </div>
       <div class="form-two">
         <div><label for="o-xhc">Extra cloth hardcovers, A$79 each <span class="opt-l">(optional)</span></label><input id="o-xhc" name="extra_hardcovers" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="0"></div>
         <div><label for="o-xpb">Extra paperbacks, A$29 each <span class="opt-l">(optional)</span></label><input id="o-xpb" name="extra_paperbacks" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="0"></div>
       </div>
       <p class="note">Each extra copy includes delivery across Australia. You can also add copies later, any time within 12 months of delivery.</p>
-      <div><label for="o-note">The best email for the link to talk with Kate, and anything else we should know <span class="opt-l">(optional)</span></label><textarea id="o-note" name="note" rows="3"></textarea></div>
+      <div><label for="o-note">Anything we should know, such as a different email for Kate’s link <span class="opt-l">(optional)</span></label><textarea id="o-note" name="note" rows="3"></textarea></div>
       <div><button class="btn" type="submit">Continue to secure payment</button></div>
-      <p class="note">You’ll check everything and pay on the next page. We use these details only for your book. <a href="privacy.html">Privacy</a></p>
+      <p class="note">You’ll check everything and pay on the next page. By continuing you agree to our <a href="terms.html">terms</a>. We use these details only for your book. <a href="privacy.html">Privacy</a></p>
       <div class="form-done" tabindex="-1" hidden><p class="done-h">Thank you. It’s with us.</p><p>We’ll email you by the next working day with a secure card payment link and a few questions about the book. Then we send the link to talk with Kate.</p><p class="note">Nothing has been charged. If you don’t see our email, check your junk folder, or write to hello@toldstories.com.au.</p></div>
       <p class="form-fail" tabindex="-1" role="alert" hidden>That didn’t go through, and nothing was sent. Please try once more. If it still won’t send, email the same details to <a href="mailto:hello@toldstories.com.au">hello@toldstories.com.au</a> and we’ll reply by the next working day.</p>
     </form>
@@ -84,7 +89,7 @@
     <h2 id="next-h">From here to the first <em>conversation.</em></h2>
     <ol class="steps">
       <li><h3>We email you</h3><p>Your receipt comes straight away. By the next working day we follow up with a few short questions, such as the best email for the link to talk with Kate.</p></li>
-      <li><h3>A word to the person it’s for</h3><p>If the book is for someone else, tell them Kate’s link is coming, in your own words.</p></li>
+      <li><h3>A word to the person it’s for</h3><p>If the book is for someone else, tell them Kate’s link is coming. If it’s a surprise, we wait until you say they’re ready.</p></li>
       <li><h3>Kate says hello</h3><p>They tap the link and Kate says hello, then the conversations begin, about one a week. Chapter one is ready soon after the first conversation, usually the same day.</p></li>
     </ol>
   </div>
@@ -100,7 +105,10 @@
     </div>
   </div>
 </section>
-<script>(function(){var q=new URLSearchParams(location.search),b=q.get("book"),e=b&&document.getElementById("book-"+b);if(e)e.checked=true;var fr=q.get("from"),fi=document.getElementById("o-from");if(fr&&fi)fi.value=fr;if(q.get("gift")){var g=document.getElementById("gift");if(g)g.checked=true}})();</script>
+<script>(function(){var q=new URLSearchParams(location.search),b=q.get("book"),e=b&&document.getElementById("book-"+b);if(e)e.checked=true;var fr=q.get("from"),fi=document.getElementById("o-from");if(fr&&fi)fi.value=fr;if(q.get("gift")){var g=document.getElementById("gift");if(g)g.checked=true}
+var gi=document.getElementById("gift"),gm=document.getElementById("gift-more"),nt=document.getElementById("o-note"),fm=nt.form;function sh(){gm.hidden=!gi.checked}gi.addEventListener("change",sh);sh();addEventListener("pageshow",sh);
+fm.addEventListener("submit",function(){var h=fm.querySelector("#o-note-full");if(!h){h=document.createElement("input");h.type="hidden";h.name="note";h.id="o-note-full";fm.appendChild(h);nt.removeAttribute("name")}
+var m=document.getElementById("g-msg").value.trim();h.value=[gi.checked&&m?"Gift card message: "+m:"",gi.checked&&document.getElementById("g-post").checked?"Post a printed gift card instead of emailing it.":"",nt.value.trim()].filter(Boolean).join("\n")},true)})();</script>
 </main>
 <footer class="ftr"><div class="wrap">
   <div class="ftr-top">

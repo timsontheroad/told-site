@@ -8,6 +8,10 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Strict-Transport-Security: max-age=31536000
 
+/invitation
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store
+
 /invitation.html
   X-Robots-Tag: noindex, nofollow, noarchive
   Cache-Control: no-store

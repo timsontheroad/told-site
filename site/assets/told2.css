@@ -529,7 +529,8 @@ h1 em,h2 em,.display em{font-style:italic;color:var(--ochre-ink)}
 .trust-line{margin:20px 0 16px;font-style:italic;color:var(--muted);gap:4px 0}
 .trust-line li::before{content:none}
 .trust-line li+li::before{content:"·";background:none;width:auto;height:auto;margin:0 10px;color:var(--ochre);border-radius:0;transform:none}
-.promise-run{margin:40px 0 0;max-width:40rem;font-size:19px;line-height:1.6;color:var(--on-night)}
+.promise-run{margin:40px 0 0;max-width:40rem;font-size:19px;line-height:1.6}
+.tone-night .promise-run{color:var(--on-night)}
 .promise-run a{color:inherit}
 
 /* 8 Dec review fixes */
@@ -540,3 +541,51 @@ h1 em,h2 em,.display em{font-style:italic;color:var(--ochre-ink)}
 @media(max-width:959px){.hero-media{height:min(48vh,440px);min-height:300px}}
 .band-img.tone-night .quote em{color:var(--foil)}
 .hero .display em,.hero h1 em{color:var(--foil)}
+
+/* ---------- hearing Kate ---------- */
+.listen-play{transition:background .2s,color .2s}
+.playing .i-play{display:none}.playing .i-pause{display:block}
+.tone-night .listen,.hero .listen{border-color:var(--night-rule)}
+.hero .listen{border:0;padding:0;margin-top:1.9em;max-width:25rem;gap:18px}
+.hero .listen-play{background:var(--foil);border-color:var(--foil);color:var(--night)}
+.hero .listen-play:hover{background:#e2bf83}
+.hero .listen-line{font-style:italic;font-size:25px;line-height:1.2}
+.hero .listen-track{color:var(--on-night-2);margin-top:6px}
+.hero .listen-bar{background:rgba(244,236,223,.22)}
+.hero .listen-fill{background:var(--foil)}
+.hero .btns{margin-top:1.7em}
+.page-hero .listen{max-width:30rem}
+.listen-msg{display:block;font-family:var(--sans);font-size:15px;line-height:1.4;color:var(--ink-2)}
+.hero .listen-msg{color:var(--on-night)}
+.listen-msg:empty{display:none}
+.q .listen-msg{padding:0 0 14px 62px;font-style:normal}
+.btns + .note + .listen{margin-top:28px}
+.qa .listen{margin:18px 0 6px;max-width:26rem}
+.hero .hero-note{margin:1em 0 0;color:var(--on-night-2)}
+@media(max-width:339px){.marks span{white-space:normal}}
+.qs-h{font-family:var(--sans);font-size:15px;color:var(--muted);margin:32px 0 0}
+.qs-h + .rows{margin-top:12px}
+.rows.qs li.q{padding:0}
+.q .listen-play{display:flex;align-items:center;gap:18px;width:100%;height:auto;min-height:64px;padding:14px 0;border:0;border-radius:0;background:none;color:var(--ink);font:inherit;text-align:left}
+.q .listen-play:hover,.q.playing .listen-play{background:none;color:var(--ochre-ink)}
+.q .listen-play svg{flex:none;box-sizing:border-box;width:44px;height:44px;padding:11px;margin:0;border:1px solid var(--ochre);border-radius:50%;color:var(--ochre-ink)}
+.q.playing .listen-play svg{background:var(--ochre-ink);border-color:var(--ochre-ink);color:var(--paper)}
+@media(max-width:959px){
+  .hero-media{height:22vh;min-height:150px}
+  .hero-copy{padding-top:4px}
+  .hero-copy .eyebrow{margin-bottom:.8em}
+  .hero .listen{margin-top:1.3em}
+  .hero .btns{margin-top:1.3em}
+}
+.listen{cursor:pointer}
+.hero .listen-msg a{color:var(--foil)}
+.hero .hero-note + .hero-note{margin-top:.5em}
+.hero-note a{color:var(--on-night)}
+.sec.tight3{padding:clamp(56px,6vw,84px) 0}
+.free-hero{padding-bottom:48px}
+.form .check input{width:28px;height:28px;flex:none;margin-top:0}
+@media(max-width:959px){.split.top > .form{order:-1}}
+@media(min-width:960px){.hero-in{max-height:none}.hero-copy{padding-top:64px;padding-bottom:64px}.hero .display{font-size:clamp(44px,4.5vw,76px)}}
+.btn{letter-spacing:.1em;font-size:16px}
+@media(max-width:959px){.menu summary{font-size:15px;letter-spacing:.08em}.hdr-cta{font-size:14px;letter-spacing:.06em}}
+.qs-h{color:var(--ink-2);font-size:17px;font-family:var(--serif)}
